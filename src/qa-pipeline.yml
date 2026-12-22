@@ -1,0 +1,44 @@
+name: QA Pipeline
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_env:
+        description: Select environment
+        type: choice
+        options:
+          - QA
+          - STAGE
+
+      test_suite:
+        description: Select test suite
+        type: choice
+        options:
+          - Smoke
+          - Regression
+
+      run_tests:
+        description: Run automated tests
+        type: boolean
+        default: true
+
+jobs:
+  testing:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Configuration
+        env:
+          TARGET_ENV: ${{ inputs.target_env }}
+          TEST_SUITE: ${{ inputs.test_suite }}
+        run: |
+          echo "Environment: $TARGET_ENV"
+          echo "Test suite: $TEST_SUITE"
+
+      - name: Smoke test
+        if: ${{ inputs.run_tests }}
+        run: test "$((2 + 3))" -eq 5
+
+      - name: Regression tests
+        if: ${{ inputs.run_tests && inputs.test_suite == 'Regression' }}
+        run: test "$((1 + 1))" -eq 2
