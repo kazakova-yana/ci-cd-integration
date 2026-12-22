@@ -16,4 +16,5 @@ public abstract class BaseTest {
     public void teardown() {
         Browser.quitDriver();
     }
+    // to-do jkazakova
 }
